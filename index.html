@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice controlled appliances by Vaishnav Balpande</title>
+<meta name="description" content="Say &quot;turn on the light&quot; to your phone and a relay clicks. It listens to sentences, not only to keywords.">
+<link rel="canonical" href="https://nodenexus.github.io/Voice-Controlled-Appliances/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Voice controlled appliances by Vaishnav Balpande">
+<meta property="og:description" content="Say &quot;turn on the light&quot; to your phone and a relay clicks. It listens to sentences, not only to keywords.">
+<meta property="og:url" content="https://nodenexus.github.io/Voice-Controlled-Appliances/">
+<meta property="og:image" content="https://nodenexus.github.io/Voice-Controlled-Appliances/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..600&amp;family=Google+Sans+Code:wght@400&amp;display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top wrap">
+<a class="me" href="https://projectsbyvaish.onrender.com"><img src="favicon.svg" alt="" width="34" height="34"><span>Vaishnav Balpande</span></a>
+<nav aria-label="Main"><a class="pill" href="../NodeNexus/">All projects</a><a class="pill dark" href="https://github.com/NodeNexus/Voice-Controlled-Appliances">GitHub</a></nav>
+</header>
+<main id="main">
+<div class="hero wrap"><h1>Voice controlled appliances</h1><p class="lead">Say &quot;turn on the light&quot; to your phone and a relay clicks. It listens to sentences, not only to keywords.</p><div class="actions"><a class="pill dark" href="https://github.com/NodeNexus/Voice-Controlled-Appliances">See the code</a><a class="pill" href="#build">Build it yourself</a></div></div>
+<section class="demo wrap" id="demo" aria-label="Demo">
+<div class="scene"><div id="stage"></div></div>
+<div class="world"><h2>Try it here</h2><p class="about">A simulation that follows the rules of the sketch. Change what the sensors see.</p><div id="controls"></div><div id="outputs"></div><footer><p class="about">On the real thing you say this to your phone. Try an ordinary sentence too: nothing should switch.</p><button class="pill" id="pause" type="button">Pause</button></footer></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>What it does</h2></div>
+<div><ul class="lines"><li>Switches four relays by phrases such as &quot;fan off&quot; or &quot;turn everything on&quot;.</li><li>Listens to whole words only, so ordinary talk does not switch anything.</li><li>Works with voice apps, terminal apps and single-letter buttons.</li><li>Answers over Bluetooth, and suggests a phrase when it did not understand.</li></ul></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Wiring</h2><div><h3>You need</h3><ul><li>Arduino Uno</li><li>HC-05 Bluetooth module</li><li>1 kΩ and 2 kΩ resistor</li><li>4-channel relay board</li></ul></div></div>
+<div><div class="panel"><table class="wiring"><thead><tr><th scope="col">Part</th><th scope="col">Pin</th><th aria-hidden="true"></th><th scope="col" class="edge">Arduino Uno</th></tr></thead><tbody><tr><th scope="rowgroup" class="partname" rowspan="2">HC-05</th><td class="pinname">TXD</td><td class="wire" aria-hidden="true" style="--wire:#c8553d"></td><td class="edge">D2</td></tr><tr><td class="pinname">RXD<small>through a 1 kΩ / 2 kΩ divider, the module takes 3.3 V signals</small></td><td class="wire" aria-hidden="true" style="--wire:#d39a2c"></td><td class="edge">D3</td></tr><tr class="group"><th scope="rowgroup" class="partname" rowspan="1">Relay 1</th><td class="pinname">IN1<small>light</small></td><td class="wire" aria-hidden="true" style="--wire:#4f8a5b"></td><td class="edge">D4</td></tr><tr class="group"><th scope="rowgroup" class="partname" rowspan="1">Relay 2</th><td class="pinname">IN2<small>fan</small></td><td class="wire" aria-hidden="true" style="--wire:#4877a8"></td><td class="edge">D5</td></tr><tr class="group"><th scope="rowgroup" class="partname" rowspan="1">Relay 3</th><td class="pinname">IN3<small>TV</small></td><td class="wire" aria-hidden="true" style="--wire:#8a68ae"></td><td class="edge">D6</td></tr><tr class="group"><th scope="rowgroup" class="partname" rowspan="1">Relay 4</th><td class="pinname">IN4<small>socket</small></td><td class="wire" aria-hidden="true" style="--wire:#7d828a"></td><td class="edge">D7</td></tr></tbody></table></div><div class="text" style="margin-top:28px"><p>HC-05 and relay board to 5 V, all grounds together.</p></div></div>
+</section>
+<section class="part wrap" id="build">
+<div class="side"><h2>Build it</h2><div><h3>Libraries</h3><ul><li>None, only the board package</li></ul></div></div>
+<div><ol class="steps"><li><div>Open <code>VoiceControl.ino</code> in the Arduino IDE, choose the board <strong>Arduino Uno</strong> and upload.</div></li><li><div>Pair your phone with the HC-05 (the PIN is usually 1234 or 0000) and connect with a Bluetooth voice app.</div></li></ol><div class="panel"><table class="data" role="table"><thead><tr role="row"><th scope="col" role="columnheader">Send</th><th scope="col" role="columnheader">What happens</th></tr></thead><tbody><tr role="row"><td role="cell"><code>light</code><br><code>lamp</code><br><code>one</code></td><td role="cell">Relay 1</td></tr><tr role="row"><td role="cell"><code>fan</code><br><code>two</code></td><td role="cell">Relay 2</td></tr><tr role="row"><td role="cell"><code>tv</code><br><code>television</code><br><code>three</code></td><td role="cell">Relay 3</td></tr><tr role="row"><td role="cell"><code>socket</code><br><code>plug</code><br><code>four</code></td><td role="cell">Relay 4</td></tr><tr role="row"><td role="cell"><code>all</code><br><code>everything</code></td><td role="cell">All four</td></tr><tr role="row"><td role="cell"><code>A to D</code><br><code>a to d</code></td><td role="cell">Buttons: capital switches on, small switches off</td></tr></tbody></table></div></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Settings</h2></div>
+<div><div class="panel"><table class="data" role="table"><thead><tr role="row"><th scope="col" role="columnheader">Setting</th><th scope="col" role="columnheader">Default</th><th scope="col" role="columnheader">What it does</th></tr></thead><tbody><tr role="row"><td role="cell"><code>DEVICE_WORDS</code></td><td role="cell">see <code>voice_parser.h</code></td><td role="cell">Change the words to match what is plugged in.</td></tr><tr role="row"><td role="cell"><code>RELAY_ON</code></td><td role="cell">LOW</td><td role="cell">Use <code>HIGH</code> for relay boards that switch on a high signal.</td></tr></tbody></table></div></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Good to know</h2></div>
+<div><ul class="lines"><li>Relays that switch mains voltage need an enclosure, a fuse and someone who knows mains wiring.</li><li>The phone turns speech into text, so recognition is as good as the app you use.</li></ul></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Tested</h2></div>
+<div><div class="text"><p>The sketch compiles for the <strong>Arduino Uno</strong> (arduino:avr 1.8.8), and GitHub compiles it again on every push. The phrase rules live in <code>voice_parser.h</code> without any Arduino code. <code>tests/test_voice_parser.cpp</code> checks them on a computer. The code was rewritten in December 2026 and has not run on a real board since. Check the wiring and try it without a load first.</p></div><pre tabindex="0"><code>g++ -std=c++17 tests/test_voice_parser.cpp -o test_voice &amp;&amp; ./test_voice</code></pre></div>
+</section>
+</main>
+<footer class="end wrap">
+<a class="next" href="../Voice-Controlled-Fan-via-Bluetooth/"><span>Next project</span><b>Voice controlled fan</b></a>
+<p class="base"><a href="https://projectsbyvaish.onrender.com">Portfolio</a><a href="../NodeNexus/">All projects</a><a href="https://github.com/NodeNexus">GitHub</a></p>
+</footer>
+<script>if (new URLSearchParams(location.search).has('shot')) document.documentElement.classList.add('shot');</script>
+<script type="module">import sim from './sims/voice.js'; import { run } from './kit.js'; run(sim);</script>
+</body>
+</html>
